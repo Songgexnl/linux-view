@@ -3,7 +3,6 @@ node_modules/
 package-lock.json
 
 # 构建输出
-dist/
 frontend-dist/
 
 # 日志
