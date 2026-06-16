@@ -1,0 +1,118 @@
+{
+  "name": "linuxview-desktop",
+  "version": "1.0.7",
+  "description": "LinuxView - Linux Visual Management System",
+  "main": "main.js",
+  "scripts": {
+    "start": "chcp 65001 && electron .",
+    "build": "node build.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:win-nsis": "electron-builder --win nsis",
+    "dist:win-portable": "electron-builder --win portable",
+    "dist:linux": "electron-builder --linux",
+    "dist:linux-appimage": "electron-builder --linux AppImage",
+    "dist:linux-deb": "electron-builder --linux deb",
+    "postinstall": "electron-builder install-app-deps",
+    "rebuild": "npx electron-rebuild --force --module-dir backend"
+  },
+  "keywords": [
+    "linux",
+    "ssh",
+    "management",
+    "electron"
+  ],
+  "author": "LinuxView",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "electron-rebuild": "^3.2.9"
+  },
+  "dependencies": {
+    "archiver": "^6.0.1",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^9.4.3",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "electron-updater": "^6.8.3",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "ssh2": "^1.15.0",
+    "uuid": "^9.0.1",
+    "ws": "^8.16.0"
+  },
+  "build": {
+    "appId": "com.linuxview.desktop",
+    "productName": "LinuxView",
+    "publish": {
+      "provider": "generic",
+      "url": "http://192.168.1.199/page/utils/updates/"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "build.js",
+      "assets/**/*",
+      "frontend-dist/**/*",
+      "backend/src/**/*",
+      "backend/package.json",
+      "update-config.json",
+      "start.bat"
+    ],
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/electron-updater/**",
+      "node_modules/better-sqlite3/**",
+      "node_modules/ssh2/**",
+      "node_modules/cpu-features/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "executableName": "LinuxView"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": false,
+      "include": "installer.nsh"
+    },
+    "portable": {
+      "artifactName": "LinuxView-Portable-${version}.exe"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "assets/icon.png",
+      "category": "Utility"
+    },
+    "appImage": {
+      "license": "MIT"
+    }
+  }
+}
