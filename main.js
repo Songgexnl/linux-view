@@ -137,12 +137,12 @@ function createServer() {
     initDB().then(() => {
       // ===== 在此处补充默认连接数据 =====
       initDefaultConnection({
-        name: '200',
-        host: '192.168.1.200',
+        name: 'xxx',
+        host: '192.168.1.xx',
         port: 22,
-        username: 'root',
+        username: 'xxx',
         auth_type: 'password',
-        password: 'HDKJ2018200..',
+        password: 'xxxx',
       });
 
       server.listen(PORT, '127.0.0.1', () => {
